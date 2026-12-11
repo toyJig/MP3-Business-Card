@@ -16,9 +16,11 @@ extern "C" const size_t audio_mp3_size;
 #define PIN_CS 7
 #define PIN_MOSI 8
 
+#define BTN_VOL_UP 3
+
 // init DAC and Mp3Player class
 //  double Amplitude{ 0.05 };
-double Amplitude{ 0.87 };
+double Amplitude{ 1.00 };
 DAC_C DAC1{ DAC_C(SPI_PORT, PIN_CS, PIN_SCK, PIN_MOSI, Amplitude) };
 Mp3Player Mp3Player1{ Mp3Player(DAC1, Amplitude) };
 

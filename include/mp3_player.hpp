@@ -7,7 +7,8 @@
 #include "mp3dec.h"
 
 // mp3 format specifies 1152 samples/s & Stereo (2 channels)
-inline constexpr int MAX_PCM_SAMPLES(1152 * 2);
+inline constexpr int MAX_PCM_SAMPLES {1152 * 2};
+inline constexpr int32_t res_multiplier { 0x0000ffff };
 
 class Mp3Player {
 private:
@@ -16,6 +17,7 @@ private:
     inline static std::array<uint16_t, MAX_PCM_SAMPLES> pcm_buffer2;
     inline static int outputSamps;
     double amplitude;
+    uint32_t res_mult_amp_frac;
 
     // PIO STATE MACHINE
     PIO pio;

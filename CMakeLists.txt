@@ -28,7 +28,7 @@ set(PICO_BOARD pico CACHE STRING "Board type")
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
 
-project(Mp3-Prototype C CXX ASM)
+project(Mp3-Card C CXX ASM)
 
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
@@ -53,28 +53,28 @@ string(REGEX REPLACE ", $" "" MP3_BYTES "${MP3_BYTES}")
 file(WRITE "${MP3_C_FILE}" "#include <cstddef>\nextern \"C\" const unsigned char audio_mp3[] = {\n${MP3_BYTES}\n};\nextern \"C\" const size_t audio_mp3_size = sizeof(audio_mp3);\n")
 
 # Create the executable using the generated blob source
-add_executable(Mp3-Prototype ${SRC_FILES} ${MP3_C_FILE})
-target_include_directories(Mp3-Prototype PRIVATE
+add_executable(Mp3-Card ${SRC_FILES} ${MP3_C_FILE})
+target_include_directories(Mp3-Card PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}
     ${CMAKE_CURRENT_LIST_DIR}/src
     ${CMAKE_CURRENT_LIST_DIR}/include
 )
 
 #include helix mp3 decoder library folder
-add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/lib/picomp3lib/src)
+add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/lib/picomp3lib-snake/src)
 #auto generate header for the DAC pio
-pico_generate_pio_header(Mp3-Prototype ${CMAKE_CURRENT_LIST_DIR}/src/mcp4822.pio)
+pico_generate_pio_header(Mp3-Card ${CMAKE_CURRENT_LIST_DIR}/src/mcp4822.pio)
 
 
-pico_set_program_name(Mp3-Prototype "Mp3-Prototype")
-pico_set_program_version(Mp3-Prototype "0.1")
+pico_set_program_name(Mp3-Card "Mp3-Card")
+pico_set_program_version(Mp3-Card "0.1")
 
 # Enable/disable output over UART/USB
-pico_enable_stdio_usb(Mp3-Prototype 1)
-pico_enable_stdio_uart(Mp3-Prototype 0)
+pico_enable_stdio_usb(Mp3-Card 1)
+pico_enable_stdio_uart(Mp3-Card 0)
 
 # Add the standard library to the build
-target_link_libraries(Mp3-Prototype
+target_link_libraries(Mp3-Card
     pico_stdlib
     hardware_i2c
     hardware_spi
@@ -84,7 +84,7 @@ target_link_libraries(Mp3-Prototype
     pico_multicore
     picomp3lib #helix decoder lib
 )
-
-pico_add_extra_outputs(Mp3-Prototype)
+target_compile_options(Mp3-Card PRIVATE -O3)
+pico_add_extra_outputs(Mp3-Card)
 
 

@@ -15,18 +15,20 @@ Mp3Player::Mp3Player(DAC_C DAC, double amplitude)
       isPlaying(false) {
     buffer_1_needs_refill = true;
     buffer_2_needs_refill = true;
+    res_mult_amp_frac = static_cast<int32_t>(res_multiplier * amplitude);
 }
 
 void Mp3Player::init() { return; }
 
+//optimized fixed point math
 uint16_t Mp3Player::mult_uint16_to_12(int16_t n16bits) {
-    return static_cast<uint16_t>((static_cast<double>(n16bits) + 32768.0) / 65535.0 * 4095.0 *
-                                 amplitude);
+    return static_cast<uint16_t>((((static_cast<int32_t>(n16bits) + 32768) >> 4)
+                                * res_mult_amp_frac) >> 16);
 }
 
 // using dma channels 0 and 1 /12
-int data_chan_1 {0};
-int data_chan_2 {1};
+int data_chan_1{ 0 };
+int data_chan_2{ 1 };
 void Mp3Player::DMA_done_handler() {
     if (dma_hw->ints0 & (1u << data_chan_1)) {
         buffer_1_needs_refill = true;
@@ -42,7 +44,9 @@ void Mp3Player::DMA_done_handler() {
     }
 }
 void Mp3Player::play(MP3FrameInfo frame_info) {
-    if (frame_info.samprate <= 0) { return; }
+    if (frame_info.samprate <= 0) {
+        return;
+    }
     isPlaying = true;
     outputSamps = frame_info.outputSamps;
 
@@ -56,8 +60,9 @@ void Mp3Player::play(MP3FrameInfo frame_info) {
     pio_sm_set_consecutive_pindirs(pio, sm, DAC.PIN_MOSI, 1, true);
 
     sm_config_set_out_shift(&pio_config, false, true, 16);
-    uint32_t pico_hz {clock_get_hz(clk_sys)};
-    float div {static_cast<float>(pico_hz) / (2.0e6f * 2.0f)};  // 2MHz "SPI" since pio takes 2 cycles
+    uint32_t pico_hz{ clock_get_hz(clk_sys) };
+    float div{ static_cast<float>(pico_hz) /
+               (2.0e7f * 2.0f) };  // 20MHz "SPI" since pio takes 2 cycles
     sm_config_set_clkdiv(&pio_config, div);
     pio_sm_init(pio, sm, offset, &pio_config);
     pio_sm_set_enabled(pio, sm, true);
@@ -102,18 +107,21 @@ void Mp3Player::play(MP3FrameInfo frame_info) {
     irq_set_enabled(DMA_IRQ_0, true);
 
     // Get as close as possible to target sample rate
-    double numerator {static_cast<double>(static_cast<int>(frame_info.samprate / static_cast<double>(pico_hz) * 65535.0))};
-    double denominator {65535.0};
-    double dma_samp_rate_frac {numerator / denominator}; // always under target samp rate
-    double potential_samp_rate_frac {numerator / (denominator - 1)};
-    const double target_fraction {frame_info.samprate / static_cast<double>(pico_hz)};
+    double target_samp_rate{ static_cast<double>(frame_info.samprate) * frame_info.nChans };
+    double numerator{ static_cast<double>(static_cast<int>(
+        target_samp_rate / static_cast<double>(pico_hz) * 65535.0)) };
+    double denominator{ 65535.0 };
+    double dma_samp_rate_frac{ numerator / denominator };  // always under target samp rate
+    double potential_samp_rate_frac{ numerator / (denominator - 1) };
+    const double target_fraction{ target_samp_rate / static_cast<double>(pico_hz) };
     while (potential_samp_rate_frac < target_fraction) {
         --denominator;
         dma_samp_rate_frac = potential_samp_rate_frac;
         potential_samp_rate_frac = numerator / (denominator - 1);
     }
-    dma_timer_set_fraction(0, static_cast<uint16_t>(numerator), static_cast<uint16_t>(denominator));  // fraction of sysclock
-    dma_start_channel_mask(1u << data_chan_1);  // begin dma
+    dma_timer_set_fraction(0, static_cast<uint16_t>(numerator),
+                           static_cast<uint16_t>(denominator));  // fraction of sysclock
+    dma_start_channel_mask(1u << data_chan_1);                   // begin dma
 }
 
 void Mp3Player::stop() {
@@ -136,8 +144,7 @@ void Mp3Player::add_PCM_to_queue(int16_t pcmBuffer[], MP3FrameInfo frame_info) {
     }
     if (buffer_1_needs_refill) {
         for (int i = 0; i < frame_info.outputSamps; i++) {
-            pcm_buffer1[i] = DAC::DAC_config_ON_regA |
-                             mult_uint16_to_12(pcmBuffer[i]);
+            pcm_buffer1[i] = DAC::DAC_config_ON_regA | mult_uint16_to_12(pcmBuffer[i]);
             if (channels == 2) {
                 ++i;
                 pcm_buffer1[i] = DAC::DAC_config_ON_regB | mult_uint16_to_12(pcmBuffer[i]);
