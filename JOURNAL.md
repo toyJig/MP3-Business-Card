@@ -10,7 +10,7 @@
 
 | Week | Tier | Hours logged | Entries |
 | --- | --- | --- | --- |
-| Week 4 | Tier 2 | 32.5h | 5 |
+| Week 4 | Tier 2 | 31h | 5 |
 
 ## Contents
 
@@ -125,7 +125,7 @@ But this is just a placeholder. I'm going to actually add my contact details  (u
 
 ### 2026-12-12: Okay, so I'm already going crazy because I was about to turn this project in early but as I was making the BOM, I realized that a bunch of the packages I was using were invalid. Like apparently there
 
-**9.5h**
+**8h**
 
 Okay, so I'm already going crazy because I was about to turn this project in early but as I was making the BOM, I realized that a bunch of the packages I was using were invalid. Like apparently there aren't any basic parts of package 0402 LED that are green? So I had to change it to 0602. Also for some reason JLCPCB were out of stock of the 12MHz clock recommended by Raspberry Pi AND JLCPCB, and so I have to use a completely different one, which also has a different footprint (1008 instead of 0806). There also aren't any basic type 47uF capacitors of footprint 0402 so I had to change that to 1206.
 
