@@ -64,7 +64,7 @@
           "min_island_area": 10.0,
           "min_thickness": 0.2,
           "pad_connection": 2,
-          "remove_islands": 1,
+          "remove_islands": 2,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
         }
@@ -102,11 +102,27 @@
           ""
         ],
         [
+          "lib_footprint_issues|217272942|130152133|d6862c18-125a-4d98-96de-02652add5561|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
           "silk_edge_clearance|186500000|98600000|1a8ea6c3-b959-4a1a-9fda-8abf53a13565|7a5c3dab-7624-4e4b-bbc9-c80f1e32dd1f",
           ""
         ],
         [
           "silk_edge_clearance|186500000|98600000|1a8ea6c3-b959-4a1a-9fda-8abf53a13565|800ef6eb-10fb-44ff-bd12-7c6bfab6ccf3",
+          ""
+        ],
+        [
+          "text_thickness|191900000|128600000|5571dd2a-4e0b-49ff-a7a6-02541ef58fc6|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "text_thickness|204300000|112500000|6f8ab331-b71e-4984-aadc-87f63065c813|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "text_thickness|204300000|115100000|a53bd235-e76d-4065-be32-8fe8f3ebd367|00000000-0000-0000-0000-000000000000",
           ""
         ]
       ],
@@ -313,6 +329,10 @@
   },
   "erc": {
     "erc_exclusions": [
+      [
+        "footprint_link_issues|3759200|1943100|080966de-6d12-472c-8b22-043d6d2e250f|00000000-0000-0000-0000-000000000000|||",
+        ""
+      ],
       [
         "lib_symbol_mismatch|3454400|609600|507cb039-7d73-45bb-8222-3da848885821|00000000-0000-0000-0000-000000000000|||",
         ""
