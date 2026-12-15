@@ -1,14 +1,13 @@
 # MP3 Business Card
 
-A credit-card-sized MP3 player built on a custom PCB, powered by a Raspberry Pi **RP2354A** microcontroller. It decodes MP3 audio in software, outputs stereo analog audio through a dual 12-bit DAC to a 3.5mm headphone jack, and includes a 0.96" color TFT display, microSD card slot, and USB-C LiPo charging.
+A credit-card-sized MP3 player built on a custom PCB, powered by a Raspberry Pi **RP2354A** microcontroller. It decodes MP3 audio in software, outputs stereo audio through a 16-bit DAC to a 3.5mm headphone jack, and includes a 0.96" color LCD display for the album art and menu, microSD card slot, and USB-C LiPo charging.
 
 Read the [in-depth journal here](https://github.com/toyJig/MP3-Business-Card/blob/main/JOURNAL.md)!
 
-<img width="736" height="422" alt="image" src="https://github.com/user-attachments/assets/26ae08f8-82cb-4085-9608-93d9f99d0f53" />
+<img width="736" height="422" alt="image" src="https://github.com/user-attachments/assets/e705178d-bc65-45eb-a35b-b0751d882402" />
 
-<img width="496" height="328" alt="image" src="https://github.com/user-attachments/assets/4575b44d-f304-4598-99f4-a3f3de76001c" />
-
-*(get the Toby Fox reference?)*
+<img width="496" height="328" alt="image" src="https://github.com/user-attachments/assets/2f96593c-0381-4872-b9e6-139e2d1f749d" />
+<img width="496" height="300" alt="image" src="https://github.com/user-attachments/assets/3b075d6f-87d3-455d-a942-2e582c54ad66" />
 
 
 ## Why I Made It
@@ -40,7 +39,7 @@ Originally, I wanted to power it with a coin cell battery so it could stay paper
 ## Part Motivation
 
 - **RP2354A (`U3`):** Chosen for its 150 MHz Cortex-M33 cores, PIO state machines (great for driving the DAC cleanly), and built-in flash in a compact QFN-60 package.
-- **0.96" TFT LCD (`U5` - `HS096T01H13`):** Gives the card a proper mini-player feel with track info and visuals instead of just blinking LEDs. I wanted to reduce power consumption and looked into OLED and E-ink but they're too expensive for me.
+- **0.96" TFT LCD (`U5` - `HS096T01H13`):** Gives the card a proper mini-player feel with track info and visuals instead of just blinking LEDs. I wanted to reduce power consumption and looked into OLED and E-ink but they're too expensive for me. The screen needed to be small enough to fit on a small credit card while leaving enough room for decoration and other info.
 - **microSD Slot (`Card1` - `TF-110`):** Internal flash can only hold ~one short, compressed embedded clip. microSD slot lets anyone swap out an actual music library without reflashing/being a programmer.
 - **PT8211-S DAC (`U6`):** A 16-bit I2S DAC for higher quality audio than the original 12-bit one. 
 - **BQ24075 (`U2`) + TPS7A2033 (`U4`):** Proper power-path charging so you can play while plugged in without damaging the LiPo, paired with a low-noise LDO to be able to use more of the battery without dropping below a brown-out voltage level.
