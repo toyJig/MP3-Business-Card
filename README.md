@@ -2,7 +2,13 @@
 
 A credit-card-sized MP3 player built on a custom PCB, powered by a Raspberry Pi **RP2354A** microcontroller. It decodes MP3 audio in software, outputs stereo audio through a 16-bit DAC to a 3.5mm headphone jack, and includes a 0.96" color LCD display for the album art and menu, microSD card slot, and USB-C LiPo charging.
 
-Read the [in-depth journal here](https://github.com/toyJig/MP3-Business-Card/blob/main/JOURNAL.md)!
+Read [JOURNAL.md](https://github.com/toyJig/AeroBlinker/blob/main/JOURNAL.md) for the logged process!
+JLCPCB BOM is located [here](https://github.com/toyJig/MP3-Business-Card/blob/main/electronics/jlcpcb/production_files/BOM-Mp3-Business-Card.csv)!
+
+View the PCB Here:
+
+[![View PCB on KiCanvas](https://hack.club/pcb-badge)]([https://kicanvas.org/?repo=https%3A%2F%2Fgithub.com%2FtoyJig%2FAeroBlinker](https://kicanvas.org/?repo=https%3A%2F%2Fgithub.com%2FtoyJig%2FMP3-Business-Card%2Ftree%2Fmain%2Felectronics))
+
 
 <img width="736" height="422" alt="image" src="https://github.com/user-attachments/assets/e705178d-bc65-45eb-a35b-b0751d882402" />
 
