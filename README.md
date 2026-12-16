@@ -59,7 +59,7 @@ Prices are based on LCSC / JLCPCB unit pricing (1+ qty) for a single board, plus
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | **RP2354A** (MCU, QFN-60) | `U3` | 1 | $1.26 | $1.26 | [LCSC C41378174](https://www.lcsc.com/product-detail/C41378174.html) |
 | **HS096T01H13** (0.96" 80x160 SPI TFT LCD) | `U5` | 1 | $1.65 | $1.65 | [LCSC C18198246](https://www.lcsc.com/product-detail/C18198246.html) |
-| **MCP4822-E/SN** (Dual 12-bit SPI DAC, SOIC-8) | `U6` | 1 | $2.43 | $2.43 | [LCSC C92004](https://www.lcsc.com/product-detail/Digital-To-Analog-Converters-DACs_PT8211-S_C92004.html) |
+| **PT8211-S** (Dual 16-bit I2S DAC) | `U6` | 1 | $0.69 | $0.69 | [LCSC C92004](https://www.lcsc.com/product-detail/Digital-To-Analog-Converters-DACs_PT8211-S_C92004.html) |
 | **BQ24075RGTR** (LiPo Charger + Power-Path) | `U2` | 1 | $1.03 | $1.03 | [LCSC C15464](https://www.lcsc.com/product-detail/C15464.html) |
 | **TPS7A2033PDBVR** (3.3V 300mA LDO, SOT-23-5) | `U4` | 1 | $0.25 | $0.25 | [LCSC C2862740](https://www.lcsc.com/product-detail/C2862740.html) |
 | **USBLC6-2SC6** (USB ESD Protection, SOT-23-6) | `U1` | 1 | $0.08 | $0.08 | [LCSC C2827654](https://www.lcsc.com/product-detail/C2827654.html) |
@@ -67,8 +67,8 @@ Prices are based on LCSC / JLCPCB unit pricing (1+ qty) for a single board, plus
 | **PJ-313D** (3.5mm Stereo Audio Jack, SMD) | `Audio1` | 1 | $0.18 | $0.18 | [LCSC C95463](https://www.lcsc.com/product-detail/C95463.html) |
 | **USB4105-GF-A** (USB-C 2.0 Receptacle, 16P) | `J2` | 1 | $0.45 | $0.45 | [LCSC C3025063](https://www.lcsc.com/product-detail/C3025063.html) |
 | **X322512MSB4SI** (12MHz Crystal, SMD 3225) | `Y1` | 1 | $0.12 | $0.12 | [LCSC C9002](https://www.lcsc.com/product-detail/C9002.html) |
-| **Tactile Switches** (6x `TS-1187A`, 1x `TS-1088`) | `SW1`–`SW7` | 7 | ~$0.05 | $0.35 | [C318884](https://www.lcsc.com/product-detail/C318884.html) / [C720477](https://www.lcsc.com/product-detail/C720477.html) |
+| **Tactile Switches** (6x `TS-1187A`, 1x `TS-1088`) | `SW1`–`SW7` | 7 | ~$0.05 | $0.17 | [C318884](https://www.lcsc.com/product-detail/C318884.html) / [C720477](https://www.lcsc.com/product-detail/C720477.html) |
 | **Passives Parts** (Resistors: 33Ω, 220Ω, 1kΩ, 1.5kΩ, 1.8kΩ, 5.1kΩ, 10kΩ; Capacitors: 30pF, 100nF, 1µF, 4.7µF, 47µF; Inductor: 3.3µH; MOSFETs: `AO3400A`, `AO3401A`; Green LED) | `R1`–`R22`, `C1`–`C27`, `L1`, `Q1`, `Q2`, `D3` | 52 | ~$0.02 avg | ~$1.00 | LCSC Basic/Extended |
 | **1S LiPo** battery with PCM protection | | 4 | $4.90 | $19.60 | [Amazon](https://a.co/d/0fA07hMU) |
-| **JLCPCB Standard Assembly & Fees** (Standard PCBA setup ~$3.00/unique extended part; *the LCD screen `U5` forced Standard assembly instead of Economic*) | — | 1 order | $81/order ($3 per part for standard assembly) + ~$15/bd | $96.00 (1 board) | [JLCPCB PCBA](https://jlcpcb.com/pcb-assembly) |
-| **Total** | | | | $124.65
+| **JLCPCB Standard Assembly & Fees** (Standard PCBA setup ~$3.00/unique extended part; *the LCD screen `U5` forced Standard assembly instead of Economic*) | — | 1 order | $81/order ($3 per part for standard assembly) + ~$15/bd | $111.00 (2 board) | [JLCPCB PCBA](https://jlcpcb.com/pcb-assembly) |
+| **Total** | | | | $137.25
