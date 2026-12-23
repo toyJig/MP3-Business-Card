@@ -1,14 +1,22 @@
 # MP3 Business Card
 
-A credit-card-sized MP3 player built on a custom PCB, powered by a Raspberry Pi **RP2354A** microcontroller. It decodes MP3 audio in software, outputs stereo analog audio through a dual 12-bit DAC to a 3.5mm headphone jack, and includes a 0.96" color TFT display, microSD card slot, and USB-C LiPo charging.
+A credit-card-sized MP3 player built on a custom PCB, powered by a Raspberry Pi RP2354A microcontroller. It decodes MP3 audio in software, outputs stereo analog audio through a dual 16-bit DAC to a 3.5mm headphone jack, and includes a 0.96" color TFT display, microSD card slot, and USB-C LiPo charging.
 
 Read the [in-depth journal here](https://github.com/toyJig/MP3-Business-Card/blob/main/JOURNAL.md)!
 
-<img width="736" height="422" alt="image" src="https://github.com/user-attachments/assets/26ae08f8-82cb-4085-9608-93d9f99d0f53" />
+Schematic:
 
-<img width="496" height="328" alt="image" src="https://github.com/user-attachments/assets/4575b44d-f304-4598-99f4-a3f3de76001c" />
+<img width="736" height="422" alt="Schematic" src="https://github.com/user-attachments/assets/84e2f8ae-7e25-4b05-9916-0b1e61ac49e9" />
 
-*(get the Toby Fox reference?)*
+
+<br>PCB design view:
+
+<img width="496" height="328" alt="PCB design view" src="https://github.com/user-attachments/assets/b75f7593-28ca-4b18-a4eb-8de6c45f7004" />
+
+
+3D view:
+
+<img width="505" height="328" alt="PCB 3D view" src="https://github.com/user-attachments/assets/2a606bd9-39b1-4d4b-8631-d00f7d505ae6" />
 
 
 ## Why I Made It
