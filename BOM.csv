@@ -1,3 +1,17 @@
 Item,Qty,Supplier,Cost/item,Total Cost,link
-Custom PCB: 2x w/SMT Assembly,1,JLCPCB,$111.38,$111.38,https://cart.jlcpcb.com/smt-order/?pcbFileNo=8f168a4dab5c43d380651edf50993458
+Custom PCB: 2x w/SMT Assembly,1,JLCPCB,$111.00,$111.00,https://cart.jlcpcb.com/smt-order/?pcbFileNo=8f168a4dab5c43d380651edf50993458
+RP2354,1,LCSC,$1.26,$1.26,https://www.lcsc.com/product-detail/C41378174.html
+1S LiPo w/ PCM protection,1,Amazon,$19.60,$19.60,https://a.co/d/0fA07hMU
+Passive Parts,52,LCSC,$0.01,$0.52,https://lcsc.com
+TS-1187A,6,LCSC,$0.02,$0.12,https://www.lcsc.com/product-detail/C318884.html
+TS-1088,1,LCSC,$0.05,$0.05,https://www.lcsc.com/product-detail/C720477.html
+X322512MSB4SI,1,LCSC,$0.12,$0.12,https://www.lcsc.com/product-detail/C9002.html
+USB4105-GF-A (USB-C 2.0 Port),1,LCSC,$0.45,$0.45,https://www.lcsc.com/product-detail/C3025063.html
+PJ-313D,1,LCSC,$0.18,$0.18,https://www.lcsc.com/product-detail/C95463.html
+TF-110,1,LCSC,$0.25,$0.25,https://www.lcsc.com/product-detail/C266613.html
+USBLC6-2SC6,1,LCSC,$0.08,$0.08,https://www.lcsc.com/product-detail/C2827654.html
+TPS7A2033PDBVR,1,LCSC,$0.25,$0.25,https://www.lcsc.com/product-detail/C2862740.html
+BQ24075RGTR,1,LCSC,$1.03,$1.03,https://www.lcsc.com/product-detail/C15464.html
+HS096T01H13,1,LCSC,$1.65,$1.65,https://www.lcsc.com/product-detail/C18198246.html
+PT8211-S,1,LCSC,$0.69,$0.69,https://www.lcsc.com/product-detail/Digital-To-Analog-Converters-DACs_PT8211-S_C92004.html
 Estimated total shipping,1,,,$0.00,
